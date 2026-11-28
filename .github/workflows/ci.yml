@@ -65,7 +65,10 @@ jobs:
           fi
           command -v llvm-rc || echo "using RC_x86_64_pc_windows_msvc=$rc"
 
+      # The build cache and the pnpm cache are stored on GitHub. A runner that
+      # GitHub does not host skips both, so no run sends them over its own line.
       - uses: Swatinem/rust-cache@v2
+        if: runner.environment == 'github-hosted'
 
       # pnpm/action-setup reads ui/package.json#packageManager when `version` is
       # empty, and fails when both are given and differ; so the fixed major is
@@ -88,7 +91,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: pnpm
+          cache: ${{ runner.environment == 'github-hosted' && 'pnpm' || '' }}
           cache-dependency-path: ui/pnpm-lock.yaml
 
       - name: pnpm install
