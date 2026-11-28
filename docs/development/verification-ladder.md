@@ -29,13 +29,15 @@ where Corepack picks the pnpm version that `ui/package.json` sets.
 
 The `linux` job runs on the runners whose labels the repository variable `CI_RUNS_ON` lists as JSON
 (for example `["self-hosted","linux"]`), and on GitHub's `ubuntu-latest` runners when the variable
-is empty. The job installs the package `llvm` and the system libraries of Playwright's Chromium with
-`sudo`. On a runner whose user has no sudo it skips both installs, so that machine must already have
-them: `llvm`, and the packages that `playwright install-deps --dry-run chromium` prints. On a runner
-that GitHub does not host the job also skips the Rust build cache and the pnpm cache, which are
-stored on GitHub. While the repository is public, a runner registered to it also runs the code of
-pull requests from forks, within GitHub's approval setting for them. The `windows` job and the
-release build always run on GitHub's `windows-latest` runners.
+is empty. A run that Dependabot starts uses GitHub's runners whatever the variable says, so the code
+of a new dependency version reaches such a runner only after a person merges it. The job installs
+the package `llvm` and the system libraries of Playwright's Chromium with `sudo`. On a runner whose
+user has no sudo it skips both installs, so that machine must already have them: `llvm`, and the
+packages that `playwright install-deps --dry-run chromium` prints. On a runner that GitHub does not
+host the job also skips the Rust build cache and the pnpm cache, which are stored on GitHub. While
+the repository is public, a runner registered to it also runs the code of pull requests from forks,
+within GitHub's approval setting for them. The `windows` job and the release build always run on
+GitHub's `windows-latest` runners.
 
 ## Rung 4 on a host other than Windows
 
