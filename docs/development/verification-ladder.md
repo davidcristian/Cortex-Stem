@@ -29,8 +29,10 @@ where Corepack picks the pnpm version that `ui/package.json` sets.
 
 The `linux` job runs on the runners whose labels the repository variable `CI_RUNS_ON` lists as JSON
 (for example `["self-hosted","linux"]`), and on GitHub's `ubuntu-latest` runners when the variable
-is empty. Its `llvm` step uses `sudo apt-get`, so a runner that GitHub does not host must allow
-that. While the repository is public, a runner registered to it also runs the code of pull
+is empty. The job installs the package `llvm` and the system libraries of Playwright's Chromium
+with `sudo`. On a runner whose user has no sudo it skips both installs, so that machine must
+already have them: `llvm`, and the packages that `playwright install-deps --dry-run chromium`
+prints. While the repository is public, a runner registered to it also runs the code of pull
 requests from forks, within GitHub's approval setting for them. The `windows` job and the release
 build always run on GitHub's `windows-latest` runners.
 
