@@ -30,8 +30,9 @@ jobs:
   linux:
     name: linux (rungs 1-7)
     # The runners whose labels the repository variable CI_RUNS_ON lists as
-    # JSON, and ubuntu-latest when the variable is empty.
-    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
+    # JSON, and ubuntu-latest when the variable is empty or Dependabot started
+    # the run.
+    runs-on: ${{ fromJSON(github.actor != 'dependabot[bot]' && vars.CI_RUNS_ON || '["ubuntu-latest"]') }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
